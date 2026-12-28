@@ -8,26 +8,23 @@
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
   :root{
-    /* navy hero (start + quiz screens) — exact values confirmed from jensweez.github.io */
-    --navy:#1D3A5F;
-    --navy-card:#22456F;
-    --navy-border:#3A5A80;
-    --cream-text:#FFF8E7;
-    --text-dim:#B9C7D6;
-    --gold:#E0B672;
-    --brass:#C69749;
+    /* start + quiz screens */
+    --teal:#0F766E;
+    --option-bg:#FFFFFF;
+    --option-border:#D3E6E4;
+    --screen-text:#334155;
+    --text-dim:#475569;
 
-    /* cream content (results screen), matches jensweez.github.io case studies */
-    --bg:#FFFFF2;
+    /* results screen, matches the case study pages */
+    --bg:#FFFFFF;
     --card:#FFFFFF;
-    --title-strip:#DEDDD5;
-    --border:#E2E8F0;
+    --title-strip:#E6F6F4;
+    --border:#D3E6E4;
     --heading:#0F172A;
     --body-text:#334155;
     --muted:#64748B;
-    --tag-bg:#F1F5F9;
-    --link-blue:#1D5FD1;
-    --live-green:#5FA777;
+    --tag-bg:#E6F6F4;
+    --live-green:#15803D;
     --dev-orange:#D68A3C;
 
     --display:'Space Grotesk',sans-serif;
@@ -38,7 +35,7 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:#0B0F0D;
+    background:#E6F6F4;
     color:var(--body-text);
     font-family:var(--body);
     min-height:100dvh;
@@ -65,7 +62,7 @@
       border-radius:20px;
       overflow-y:auto;
       overflow-x:hidden;
-      box-shadow:0 30px 80px rgba(0,0,0,0.45);
+      box-shadow:0 30px 80px rgba(15,118,110,0.18);
     }
     .start-screen, .quiz-shell{min-height:0 !important;}
   }
@@ -79,7 +76,7 @@
     letter-spacing:-0.01em;
   }
 
-  /* ===== START SCREEN (navy hero) ===== */
+  /* ===== START SCREEN (white) ===== */
   .start-screen{
     flex:1;
     display:flex;
@@ -87,27 +84,27 @@
     justify-content:center;
     padding:32px 24px;
     min-height:100dvh;
-    background:var(--navy);
-    color:var(--cream-text);
+    background:var(--bg);
+    color:var(--screen-text);
   }
-  .start-screen .title{color:#fff;}
+  .start-screen .title{color:var(--heading);}
   .start-screen .title em{
     font-style:normal;
-    color:var(--gold);
+    color:var(--teal);
   }
   .brand-kicker{
     font-family:var(--mono);
     font-size:11px;
     letter-spacing:0.14em;
     text-transform:uppercase;
-    color:var(--gold);
+    color:var(--teal);
     margin-bottom:14px;
     display:block;
   }
   .start-screen p.sub{
     font-size:16px;
     line-height:1.55;
-    color:var(--cream-text);
+    color:var(--screen-text);
     opacity:0.9;
     margin:0 0 32px;
   }
@@ -116,8 +113,8 @@
     display:block;
     width:100%;
     text-align:center;
-    background:var(--gold);
-    color:#16283F;
+    background:var(--teal);
+    color:#FFFFFF;
     font-family:var(--body);
     font-weight:700;
     font-size:16.5px;
@@ -131,23 +128,23 @@
   .cta-btn:hover{opacity:0.92;}
   .cta-btn:active{transform:scale(0.98);}
 
-  /* ===== QUIZ SCREEN (navy hero) ===== */
+  /* ===== QUIZ SCREEN (white) ===== */
   .quiz-shell{
     flex:1;
     display:flex;
     flex-direction:column;
     min-height:100dvh;
-    background:var(--navy);
-    color:var(--cream-text);
+    background:var(--bg);
+    color:var(--screen-text);
   }
   .progress-track{
     height:4px;
-    background:var(--navy-border);
+    background:var(--option-border);
     flex-shrink:0;
   }
   .progress-fill{
     height:100%;
-    background:var(--live-green);
+    background:var(--teal);
     transition:width .4s cubic-bezier(.4,0,.2,1);
   }
   .quiz-top-row{
@@ -162,7 +159,7 @@
     border:none;
     font-family:var(--mono);
     font-size:13px;
-    color:var(--cream-text);
+    color:var(--screen-text);
     opacity:0.75;
     cursor:pointer;
     padding:8px 0;
@@ -171,7 +168,7 @@
   .q-count-mini{
     font-family:var(--mono);
     font-size:12px;
-    color:var(--cream-text);
+    color:var(--screen-text);
     opacity:0.75;
   }
 
@@ -191,7 +188,7 @@
     font-size:clamp(21px,5.5vw,26px);
     line-height:1.3;
     margin:0;
-    color:#fff;
+    color:var(--heading);
   }
 
   @keyframes slideInRight{
@@ -214,22 +211,22 @@
   }
   .opt{
     text-align:left;
-    background:var(--navy-card);
-    border:1.5px solid var(--navy-border);
+    background:var(--option-bg);
+    border:1.5px solid var(--option-border);
     border-radius:12px;
     padding:17px 18px;
     font-family:var(--body);
     font-size:15.5px;
     font-weight:500;
-    color:var(--cream-text);
+    color:var(--screen-text);
     cursor:pointer;
     transition:border-color .15s ease, background .15s ease, transform .1s ease;
   }
-  .opt:hover{border-color:var(--gold);}
+  .opt:hover{border-color:var(--teal);}
   .opt:active{transform:scale(0.985);}
-  .opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .opt:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
 
-  /* ===== RESULTS (cream content, matches case-study pages) ===== */
+  /* ===== RESULTS (matches case-study pages) ===== */
   .results-wrap{
     padding:28px 22px 40px;
   }
@@ -239,7 +236,7 @@
     font-size:11px;
     letter-spacing:0.1em;
     text-transform:uppercase;
-    color:var(--link-blue);
+    color:var(--teal);
     margin-bottom:10px;
     display:block;
   }
@@ -258,7 +255,7 @@
     margin-bottom:28px;
   }
   .match{
-    border:1.5px solid var(--navy);
+    border:1.5px solid var(--teal);
     border-radius:10px;
     background:var(--card);
     position:relative;
@@ -280,7 +277,7 @@
     padding:10px 18px;
   }
   .match-strip span.sol-label{
-    border-left:1.5px solid var(--navy);
+    border-left:1.5px solid var(--teal);
     display:flex;
     align-items:center;
     gap:6px;
@@ -333,22 +330,23 @@
     font-family:var(--mono);
     font-size:11.5px;
     font-weight:500;
-    color:var(--link-blue);
+    color:var(--teal);
     text-decoration:none;
-    border-bottom:1px solid rgba(29,95,209,0.35);
+    border-bottom:1px solid rgba(15,118,110,0.35);
     padding-bottom:1px;
   }
-  .case-link:hover{border-color:var(--link-blue);}
+  .case-link:hover{border-color:var(--teal);}
 
   @media (max-width:400px){
     .match-strip, .match-body{grid-template-columns:1fr;}
-    .match-strip span.sol-label{border-left:none; border-top:1px solid var(--navy);}
+    .match-strip span.sol-label{border-left:none; border-top:1px solid var(--teal);}
     .match-col.solution-col{border-left:none; border-top:1.5px solid var(--border);}
   }
 
-  /* ---- CTA block (mirrors the real site's navy result-banner) ---- */
+  /* ---- CTA block ---- */
   .cta-block{
-    background:var(--navy);
+    background:#F3FBFA;
+    border:1.5px solid var(--border);
     border-radius:14px;
     padding:26px 22px;
     margin-bottom:16px;
@@ -358,13 +356,13 @@
     font-family:var(--display);
     font-weight:700;
     font-size:17px;
-    color:#fff;
+    color:var(--heading);
     margin:0 0 8px;
   }
   .cta-block .cta-lede{
     font-family:var(--body);
     font-size:13.5px;
-    color:var(--cream-text);
+    color:var(--screen-text);
     opacity:0.85;
     margin:0 0 18px;
     line-height:1.5;
@@ -373,7 +371,7 @@
   .cta-note{
     font-family:var(--mono);
     font-size:11.5px;
-    color:var(--cream-text);
+    color:var(--screen-text);
     opacity:0.7;
     text-align:center;
     margin:0 0 12px;
@@ -385,20 +383,20 @@
   .email-input{
     flex:1;
     min-width:0;
-    border:1.5px solid var(--navy-border);
+    border:1.5px solid var(--option-border);
     border-radius:10px;
     padding:13px 14px;
     font-family:var(--body);
     font-size:14.5px;
-    background:rgba(255,248,231,0.06);
-    color:var(--cream-text);
+    background:var(--card);
+    color:var(--screen-text);
   }
-  .email-input::placeholder{color:rgba(255,248,231,0.45);}
-  .email-input:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold);}
+  .email-input::placeholder{color:var(--muted);}
+  .email-input:focus{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);}
   .email-submit{
     flex-shrink:0;
-    background:var(--gold);
-    color:#16283F;
+    background:var(--teal);
+    color:#FFFFFF;
     border:none;
     border-radius:10px;
     padding:13px 18px;
@@ -411,7 +409,7 @@
   .email-confirm{
     font-family:var(--mono);
     font-size:13px;
-    color:var(--gold);
+    color:var(--teal);
     text-align:center;
     margin:4px 0 0;
   }

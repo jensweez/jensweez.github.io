@@ -14,15 +14,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
     :root {
-        --bg: #FFFFF2;
-        --bg-hero: #1D3A5F;
+        --bg: #FFFFFF;
+        --accent: #0F766E;
         --card: #FFFFFF;
-        --title-strip: #DEDDD5;
-        --border: #E2E8F0;
+        --title-strip: #E6F6F4;
+        --border: #D3E6E4;
         --heading: #0F172A;
         --body-text: #334155;
         --muted: #64748B;
-        --tag-bg: #F1F5F9;
+        --tag-bg: #E6F6F4;
         --display: 'Space Grotesk', sans-serif;
         --body: 'Inter', sans-serif;
         --mono: 'JetBrains Mono', monospace;
@@ -47,7 +47,8 @@
     }
 
     header {
-        background: var(--bg-hero);
+        background: var(--bg);
+        border-bottom: 4px solid var(--accent);
         padding: 56px 0 44px 0;
     }
 
@@ -55,29 +56,29 @@
         display: inline-block;
         font-family: var(--mono);
         font-size: 0.82em;
-        color: #FFF8E7;
+        color: var(--accent);
         text-decoration: none;
-        border-bottom: 1px solid rgba(255, 248, 231, 0.5);
+        border-bottom: 1px solid var(--border);
         padding-bottom: 2px;
         margin-bottom: 22px;
     }
 
     .back-link:hover {
-        border-color: #FFF8E7;
+        border-color: var(--accent);
     }
 
     h1 {
         font-family: var(--display);
         font-weight: 700;
         font-size: 2em;
-        color: #E0B672;
+        color: var(--accent);
         letter-spacing: -0.01em;
         margin-bottom: 10px;
     }
 
     .tagline {
         font-size: 1.05em;
-        color: #FFF8E7;
+        color: var(--body-text);
         max-width: 520px;
     }
 
@@ -104,7 +105,7 @@
 
     .step-card {
         background: var(--card);
-        border: 1px solid #1D3A5F;
+        border: 1px solid var(--accent);
         border-radius: 10px;
         overflow: hidden;
         margin-bottom: 20px;
@@ -161,7 +162,8 @@
         gap: 10px;
         margin-top: 20px;
         padding: 18px;
-        background: var(--bg-hero);
+        background: #F3FBFA;
+        border: 1px solid var(--border);
         border-radius: 8px;
     }
 
@@ -174,15 +176,15 @@
         color: var(--heading);
     }
 
-    .chat .q { align-self: flex-end; background: #E0B672; }
+    .chat .q { align-self: flex-end; background: var(--accent); color: #FFFFFF; }
 
-    .chat .a { align-self: flex-start; background: #FFF8E7; }
+    .chat .a { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
 
     .chat .src {
         display: block;
         font-family: var(--mono);
         font-size: 0.86em;
-        color: #7A5716;
+        color: var(--accent);
         overflow-wrap: anywhere;
     }
 
@@ -190,12 +192,12 @@
         padding: 4px 0 0 0;
         max-width: none;
         font-size: 0.82em;
-        color: #FFF8E7;
+        color: var(--muted);
     }
 
     /* Workflow map */
     .zone {
-        border: 2px dashed var(--bg-hero);
+        border: 2px dashed var(--accent);
         border-radius: 8px;
         padding: 18px;
     }
@@ -218,7 +220,7 @@
         position: relative;
         margin: 0;
         padding: 12px;
-        border: 1px solid var(--bg-hero);
+        border: 1px solid var(--accent);
         border-radius: 6px;
         font-size: 0.86em;
     }
@@ -231,26 +233,26 @@
         left: -21px;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--bg-hero);
+        color: var(--accent);
     }
 
-    .down { text-align: center; color: var(--bg-hero); }
+    .down { text-align: center; color: var(--accent); }
 
     .zone-out {
-        background: var(--bg-hero);
+        background: var(--accent);
         border-style: solid;
         margin-bottom: 14px;
     }
 
-    .step-body .zone-out h3 { color: #E0B672; margin-top: 0; }
+    .step-body .zone-out h3 { color: #FFFFFF; margin-top: 0; }
 
-    .step-body .zone-out p { color: #FFF8E7; }
+    .step-body .zone-out p { color: #FFFFFF; }
 
     .cta { text-align: center; }
 
     .cta a {
         display: inline-block;
-        background: var(--heading);
+        background: var(--accent);
         color: var(--card);
         font-weight: 600;
         font-size: 0.9em;
