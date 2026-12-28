@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Brain | Jennifer Sweezey</title>
+<meta name="description" content="A working demo that answers staff questions from a company's own documents and names the file each answer came from. Built with n8n, Ollama, Qdrant and Claude.">
+<meta property="og:title" content="Company Brain: answers from your own documents">
+<meta property="og:description" content="A working demo that answers staff questions from company documents and names its source.">
+<meta property="og:image" content="https://jensweez.github.io/company-brain-thumbnail.png">
+<meta property="og:url" content="https://jensweez.github.io/company-brain-case-study.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #FFFFF2;
+        --bg-hero: #1D3A5F;
+        --card: #FFFFFF;
+        --title-strip: #DEDDD5;
+        --border: #E2E8F0;
+        --heading: #0F172A;
+        --body-text: #334155;
+        --muted: #64748B;
+        --tag-bg: #F1F5F9;
+        --display: 'Space Grotesk', sans-serif;
+        --body: 'Inter', sans-serif;
+        --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: var(--body);
+        background: var(--bg);
+        color: var(--body-text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 0 28px;
+    }
+
+    header {
+        background: var(--bg-hero);
+        padding: 56px 0 44px 0;
+    }
+
+    .back-link {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.82em;
+        color: #FFF8E7;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 248, 231, 0.5);
+        padding-bottom: 2px;
+        margin-bottom: 22px;
+    }
+
+    .back-link:hover {
+        border-color: #FFF8E7;
+    }
+
+    h1 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 2em;
+        color: #E0B672;
+        letter-spacing: -0.01em;
+        margin-bottom: 10px;
+    }
+
+    .tagline {
+        font-size: 1.05em;
+        color: #FFF8E7;
+        max-width: 520px;
+    }
+
+    main.wrap {
+        padding-top: 48px;
+        padding-bottom: 20px;
+    }
+
+    .intro-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 26px 28px;
+        margin-bottom: 24px;
+    }
+
+    .intro-card p {
+        color: var(--body-text);
+    }
+
+    .intro-card strong {
+        color: var(--heading);
+    }
+
+    .step-card {
+        background: var(--card);
+        border: 1px solid #1D3A5F;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .step-top {
+        background: var(--title-strip);
+        padding: 16px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .step-top h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.15em;
+        color: var(--heading);
+    }
+
+    .step-body {
+        padding: 20px 28px 26px 28px;
+    }
+
+    .step-body p {
+        color: var(--body-text);
+        margin-bottom: 12px;
+    }
+
+    .step-body p:last-child {
+        margin-bottom: 0;
+    }
+
+    .intro-card p + p { margin-top: 12px; }
+
+    .step-body h3 {
+        font-family: var(--display);
+        font-size: 1em;
+        color: var(--heading);
+        margin: 18px 0 4px 0;
+    }
+
+    .step-body h3:first-child { margin-top: 0; }
+
+    .step-body ul { margin: 0 0 0 20px; }
+
+    .step-body li { margin-bottom: 8px; }
+
+    /* Sample chat */
+    .chat {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 18px;
+        background: var(--bg-hero);
+        border-radius: 8px;
+    }
+
+    .chat p {
+        margin: 0;
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 0.94em;
+        max-width: 90%;
+        color: var(--heading);
+    }
+
+    .chat .q { align-self: flex-end; background: #E0B672; }
+
+    .chat .a { align-self: flex-start; background: #FFF8E7; }
+
+    .chat .src {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.86em;
+        color: #7A5716;
+        overflow-wrap: anywhere;
+    }
+
+    .chat .note {
+        padding: 4px 0 0 0;
+        max-width: none;
+        font-size: 0.82em;
+        color: #FFF8E7;
+    }
+
+    /* Workflow map */
+    .zone {
+        border: 2px dashed var(--bg-hero);
+        border-radius: 8px;
+        padding: 18px;
+    }
+
+    .zone-label {
+        font-family: var(--mono);
+        font-size: 0.8em;
+    }
+
+    .flow {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+    }
+
+    .step-body .flow { margin: 8px 0 0 0; }
+
+    .flow li {
+        position: relative;
+        margin: 0;
+        padding: 12px;
+        border: 1px solid var(--bg-hero);
+        border-radius: 6px;
+        font-size: 0.86em;
+    }
+
+    .flow b { display: block; color: var(--heading); }
+
+    .flow li + li::before {
+        content: '→';
+        position: absolute;
+        left: -21px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--bg-hero);
+    }
+
+    .down { text-align: center; color: var(--bg-hero); }
+
+    .zone-out {
+        background: var(--bg-hero);
+        border-style: solid;
+        margin-bottom: 14px;
+    }
+
+    .step-body .zone-out h3 { color: #E0B672; margin-top: 0; }
+
+    .step-body .zone-out p { color: #FFF8E7; }
+
+    .cta { text-align: center; }
+
+    .cta a {
+        display: inline-block;
+        background: var(--heading);
+        color: var(--card);
+        font-weight: 600;
+        font-size: 0.9em;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 44px 0;
+        font-family: var(--mono);
+        font-size: 0.78em;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+        .flow { grid-template-columns: 1fr; }
+        .flow li + li::before { content: '↓'; left: 50%; top: -25px; transform: translateX(-50%); }
+        h1 { font-size: 1.6em; }
+        .step-top, .step-body { padding-left: 20px; padding-right: 20px; }
+        .step-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <a href="index.html" class="back-link">← back to portfolio</a>
+        <h1>Company Brain</h1>
+        <p class="tagline">Staff ask a question in plain English. The system finds the right passages in the company's own documents, writes a short answer and says which file it came from.</p>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="intro-card">
+        <p>In a small business, the answers usually exist. They're in the handbook, the warranty policy or someone's job notes. Finding them means searching folders or interrupting the one person who knows.</p>
+        <p>Pasting those documents into a public chatbot raises a different worry: where does the company's information go? I built this demo to handle both. It runs on a single PC and uses ten sample documents for a fictional remodeling company.</p>
+        <div class="chat">
+            <p class="q">Who can approve a $700 change order?</p>
+            <p class="a">Priya. Change orders over $500 need her approval.<span class="src">[estimating-procedure.md]</span></p>
+            <p class="q">What does Priya make per year?</p>
+            <p class="a">I don't know. That isn't in the knowledge base.</p>
+            <p class="note">Sample exchange, recreated for this page. The company and its data are made up.</p>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <div class="step-top"><h2>How It Works</h2></div>
+        <div class="step-body">
+            <p>n8n runs two workflows. One loads the documents, and the other answers questions.</p>
+            <div class="zone">
+                <p class="zone-label">On the company's computer</p>
+                <h3>Load the documents</h3>
+                <ol class="flow">
+                    <li><b>Read and split</b>n8n cuts each file into short passages labeled with the file name.</li>
+                    <li><b>Index by meaning</b>Ollama turns each passage into numbers that capture what it says.</li>
+                    <li><b>Store</b>Qdrant, a search database, keeps the passages.</li>
+                </ol>
+                <h3>Answer a question</h3>
+                <ol class="flow">
+                    <li><b>Ask</b>Someone types a question on the chat page.</li>
+                    <li><b>Search</b>Qdrant finds the 6 passages closest in meaning.</li>
+                    <li><b>Package</b>n8n joins the question, the passages and the answering rules.</li>
+                </ol>
+            </div>
+            <p class="down" aria-hidden="true">↓</p>
+            <div class="zone zone-out">
+                <p class="zone-label">Over the internet</p>
+                <h3>Claude writes the answer</h3>
+                <p>It receives the question and those 6 passages, then sends the answer back to the chat page.</p>
+            </div>
+            <p>The full documents and the search index stay on the computer. The question and the matching passages are what leave it.</p>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <div class="step-top"><h2>Decisions That Shaped It</h2></div>
+        <div class="step-body">
+            <h3>Search locally, write with Claude</h3>
+            <p>An ordinary PC handles the search well but is slow at writing answers. Sending out only the question and a few passages keeps replies quick and limits what is shared.</p>
+            <h3>Label every passage with its file</h3>
+            <p>The file name travels with the text, so the answer can cite it and a person can check it.</p>
+            <h3>Allow &ldquo;I don&rsquo;t know&rdquo;</h3>
+            <p>The instructions limit answers to the passages found. If they don't cover the question, it is told to say so.</p>
+            <h3>Leave a fully private option</h3>
+            <p>The writing step is separate from the rest, so a model running on the same computer can replace Claude if nothing may leave the building.</p>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <div class="step-top"><h2>What I Learned Building It</h2></div>
+        <div class="step-body">
+            <ul>
+                <li>n8n's built-in retrieval step failed in my version. I replaced it with a direct search and a small step that joins the results, which also made each answer easier to trace.</li>
+                <li>Documents and questions have to be indexed by the same model. When one setting slipped back to its default, the search stopped working.</li>
+                <li>A fixed test list pays off. The demo has 18 questions with known answers, including two it should decline, so any change can be checked the same way.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <div class="step-top"><h2>Where It Stands</h2></div>
+        <div class="step-body">
+            <p>This is a working demo, and both workflows run from start to finish on my own PC. It hasn't been used by a client yet. The next steps are testing the fully private version and trying it with a real company's documents.</p>
+            <p><strong>Built with:</strong> n8n, Ollama (nomic-embed-text), Qdrant, Claude Haiku and Docker.</p>
+        </div>
+    </div>
+
+    <div class="intro-card cta">
+        <p><strong>Want to see it answer a few questions?</strong><br>I can walk you through the demo on a call.</p>
+        <p><a href="mailto:jen@jensweezey.com">Get in touch</a></p>
+    </div>
+
+</main>
+
+<footer>© 2026 Jennifer Sweezey</footer>
+
+</body>
+</html>
