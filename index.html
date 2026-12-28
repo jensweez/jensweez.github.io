@@ -47,8 +47,11 @@
 
     /* Navbar */
     nav {
-        border-bottom: 1px solid var(--border);
-        background: var(--bg);
+        background: var(--accent);
+    }
+
+    nav :focus-visible {
+        outline-color: #FFFFFF;
     }
 
     nav .wrap {
@@ -75,20 +78,21 @@
     .nav-contact-links a {
         font-family: var(--mono);
         font-size: 0.76em;
-        color: var(--muted);
+        color: #FFFFFF;
         text-decoration: none;
         transition: color 0.15s;
     }
 
     .nav-contact-links a:hover {
-        color: var(--heading);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     .nav-logo {
         font-family: var(--display);
         font-weight: 700;
         font-size: 1.05em;
-        color: var(--heading);
+        color: #FFFFFF;
         text-decoration: none;
     }
 
@@ -101,13 +105,14 @@
     .nav-links a {
         font-size: 0.9em;
         font-weight: 500;
-        color: var(--muted);
+        color: #FFFFFF;
         text-decoration: none;
         transition: color 0.15s;
     }
 
     .nav-links a:hover {
-        color: var(--heading);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     /* Hero */
