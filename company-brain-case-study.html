@@ -16,6 +16,8 @@
     :root {
         --bg: #FFFFFF;
         --accent: #0F766E;
+        --sand: #F8EACB;
+        --sand-deep: #8A6A35;
         --card: #FFFFFF;
         --title-strip: #E6F6F4;
         --border: #D3E6E4;
@@ -56,7 +58,7 @@
         display: inline-block;
         font-family: var(--mono);
         font-size: 0.82em;
-        color: var(--accent);
+        color: var(--sand-deep);
         text-decoration: none;
         border-bottom: 1px solid var(--border);
         padding-bottom: 2px;
@@ -64,7 +66,7 @@
     }
 
     .back-link:hover {
-        border-color: var(--accent);
+        border-color: var(--sand-deep);
     }
 
     h1 {
@@ -176,7 +178,7 @@
         color: var(--heading);
     }
 
-    .chat .q { align-self: flex-end; background: var(--accent); color: #FFFFFF; }
+    .chat .q { align-self: flex-end; background: var(--accent); color: var(--sand); }
 
     .chat .a { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
 
@@ -184,7 +186,7 @@
         display: block;
         font-family: var(--mono);
         font-size: 0.86em;
-        color: var(--accent);
+        color: var(--sand-deep);
         overflow-wrap: anywhere;
     }
 
@@ -244,16 +246,16 @@
         margin-bottom: 14px;
     }
 
-    .step-body .zone-out h3 { color: #FFFFFF; margin-top: 0; }
+    .step-body .zone-out h3 { color: var(--sand); margin-top: 0; }
 
-    .step-body .zone-out p { color: #FFFFFF; }
+    .step-body .zone-out p { color: var(--sand); }
 
     .cta { text-align: center; }
 
     .cta a {
         display: inline-block;
         background: var(--accent);
-        color: var(--card);
+        color: var(--sand);
         font-weight: 600;
         font-size: 0.9em;
         padding: 12px 24px;

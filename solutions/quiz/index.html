@@ -10,6 +10,9 @@
   :root{
     /* start + quiz screens */
     --teal:#0F766E;
+    --sand:#F8EACB;
+    --sand-deep:#8A6A35;
+    --sand-display:#A67C3D; /* large headings only */
     --option-bg:#FFFFFF;
     --option-border:#D3E6E4;
     --screen-text:#334155;
@@ -90,14 +93,14 @@
   .start-screen .title{color:var(--heading);}
   .start-screen .title em{
     font-style:normal;
-    color:var(--teal);
+    color:var(--sand-display);
   }
   .brand-kicker{
     font-family:var(--mono);
     font-size:11px;
     letter-spacing:0.14em;
     text-transform:uppercase;
-    color:var(--teal);
+    color:var(--sand-deep);
     margin-bottom:14px;
     display:block;
   }
@@ -114,7 +117,7 @@
     width:100%;
     text-align:center;
     background:var(--teal);
-    color:#FFFFFF;
+    color:var(--sand);
     font-family:var(--body);
     font-weight:700;
     font-size:16.5px;
@@ -236,7 +239,7 @@
     font-size:11px;
     letter-spacing:0.1em;
     text-transform:uppercase;
-    color:var(--teal);
+    color:var(--sand-deep);
     margin-bottom:10px;
     display:block;
   }
@@ -396,7 +399,7 @@
   .email-submit{
     flex-shrink:0;
     background:var(--teal);
-    color:#FFFFFF;
+    color:var(--sand);
     border:none;
     border-radius:10px;
     padding:13px 18px;
