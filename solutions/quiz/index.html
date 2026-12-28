@@ -371,51 +371,6 @@
     line-height:1.5;
   }
   .cta-block .cta-btn{margin-bottom:16px;}
-  .cta-note{
-    font-family:var(--mono);
-    font-size:11.5px;
-    color:var(--screen-text);
-    opacity:0.7;
-    text-align:center;
-    margin:0 0 12px;
-  }
-  .email-capture{
-    display:flex;
-    gap:8px;
-  }
-  .email-input{
-    flex:1;
-    min-width:0;
-    border:1.5px solid var(--option-border);
-    border-radius:10px;
-    padding:13px 14px;
-    font-family:var(--body);
-    font-size:14.5px;
-    background:var(--card);
-    color:var(--screen-text);
-  }
-  .email-input::placeholder{color:var(--muted);}
-  .email-input:focus{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);}
-  .email-submit{
-    flex-shrink:0;
-    background:var(--teal);
-    color:var(--sand);
-    border:none;
-    border-radius:10px;
-    padding:13px 18px;
-    font-family:var(--body);
-    font-weight:700;
-    font-size:14px;
-    cursor:pointer;
-  }
-  .email-submit:hover{opacity:0.92;}
-  .email-confirm{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--teal);
-    text-align:center;
-    margin:4px 0 0;
-  }
 
   .restart-row{text-align:center;}
   .restart-btn{
@@ -646,13 +601,7 @@ function renderResults(){
       <div class="cta-block">
         <h2>Have a bottleneck that isn't on this list?</h2>
         <p class="cta-lede">That's usually where the interesting work is.</p>
-        <a class="cta-btn" href="#" data-action="book-call">Book a free 15-min call \u2192</a>
-        <p class="cta-note">Or get this sent to your inbox with next steps:</p>
-        <div class="email-capture">
-          <input type="email" class="email-input" id="email-input" placeholder="you@business.com">
-          <button class="email-submit" data-action="email-submit">Send</button>
-        </div>
-        <p class="email-confirm" id="email-confirm" style="display:none;">Sent! Check your inbox in a few minutes.</p>
+        <a class="cta-btn" href="mailto:jen@jensweezey.com?subject=Free%2015-min%20call">Book a free 15-min call \u2192</a>
       </div>
 
       <div class="restart-row">
@@ -700,29 +649,6 @@ function attachHandlers(){
     el.addEventListener('click', () => {
       state = { screen: 'start', step: 0, answers: {}, dir: 'right' };
       render();
-    });
-  });
-
-  document.querySelectorAll('[data-action="book-call"]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-    });
-  });
-
-  document.querySelectorAll('[data-action="email-submit"]').forEach(el => {
-    el.addEventListener('click', () => {
-      const input = document.getElementById('email-input');
-      const confirm = document.getElementById('email-confirm');
-      const val = input.value.trim();
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-      if(valid){
-        input.style.display = 'none';
-        el.style.display = 'none';
-        confirm.style.display = 'block';
-      } else {
-        input.style.borderColor = 'var(--dev-orange)';
-        input.focus();
-      }
     });
   });
 }
