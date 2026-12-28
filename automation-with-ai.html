@@ -9,15 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
     :root {
-        --bg: #FFFFF2;
-        --bg-hero: #1D3A5F;
+        --bg: #FFFFFF;
+        --accent: #0F766E;
         --card: #FFFFFF;
-        --title-strip: #DEDDD5;
-        --border: #E2E8F0;
+        --title-strip: #E6F6F4;
+        --border: #D3E6E4;
         --heading: #0F172A;
         --body-text: #334155;
         --muted: #64748B;
-        --tag-bg: #F1F5F9;
+        --tag-bg: #E6F6F4;
         --display: 'Space Grotesk', sans-serif;
         --body: 'Inter', sans-serif;
         --mono: 'JetBrains Mono', monospace;
@@ -42,7 +42,8 @@
     }
 
     header {
-        background: var(--bg-hero);
+        background: var(--bg);
+        border-bottom: 4px solid var(--accent);
         padding: 56px 0 44px 0;
     }
 
@@ -50,29 +51,29 @@
         display: inline-block;
         font-family: var(--mono);
         font-size: 0.82em;
-        color: #FFF8E7;
+        color: var(--accent);
         text-decoration: none;
-        border-bottom: 1px solid rgba(255, 248, 231, 0.5);
+        border-bottom: 1px solid var(--border);
         padding-bottom: 2px;
         margin-bottom: 22px;
     }
 
     .back-link:hover {
-        border-color: #FFF8E7;
+        border-color: var(--accent);
     }
 
     h1 {
         font-family: var(--display);
         font-weight: 700;
         font-size: 2em;
-        color: #E0B672;
+        color: var(--accent);
         letter-spacing: -0.01em;
         margin-bottom: 10px;
     }
 
     .tagline {
         font-size: 1.05em;
-        color: #FFF8E7;
+        color: var(--body-text);
         max-width: 520px;
     }
 
@@ -121,7 +122,7 @@
 
     .compare-col {
         background: var(--card);
-        border: 1px solid #1D3A5F;
+        border: 1px solid var(--accent);
         border-radius: 10px;
         overflow: hidden;
     }
@@ -152,7 +153,7 @@
     .compare-body h4 {
         font-family: var(--mono);
         font-size: 0.72em;
-        color: #1D5FD1;
+        color: var(--accent);
         text-transform: uppercase;
         letter-spacing: 0.04em;
         margin: 14px 0 8px 0;
@@ -180,7 +181,7 @@
 
     .step-card {
         background: var(--card);
-        border: 1px solid #1D3A5F;
+        border: 1px solid var(--accent);
         border-radius: 10px;
         overflow: hidden;
         margin-bottom: 20px;
@@ -222,7 +223,7 @@
 
     code {
         background: var(--tag-bg);
-        color: #1D5FD1;
+        color: var(--accent);
         padding: 2px 6px;
         border-radius: 4px;
         font-size: 0.9em;
@@ -230,8 +231,9 @@
     }
 
     pre {
-        background: var(--heading);
-        color: #E9ECF1;
+        background: #F3FBFA;
+        color: var(--heading);
+        border: 1px solid var(--border);
         padding: 16px 20px;
         border-radius: 8px;
         overflow-x: auto;
@@ -259,8 +261,8 @@
     }
 
     .result-banner {
-        background: var(--bg-hero);
-        color: #FFF8E7;
+        background: var(--accent);
+        color: #FFFFFF;
         padding: 20px 24px;
         border-radius: 8px;
         text-align: center;

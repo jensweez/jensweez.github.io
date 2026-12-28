@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
     :root {
-        --bg: #FFFFF2;
-        --bg-hero: #1D3A5F;
+        --bg: #FFFFFF;
+        --accent: #0F766E;
         --card: #FFFFFF;
-        --border: #E2E8F0;
+        --border: #D3E6E4;
         --heading: #0F172A;
         --body-text: #334155;
         --muted: #64748B;
-        --tag-bg: #F1F5F9;
+        --tag-bg: #E6F6F4;
         --display: 'Space Grotesk', sans-serif;
         --body: 'Inter', sans-serif;
         --mono: 'JetBrains Mono', monospace;
@@ -112,14 +112,15 @@
 
     /* Hero */
     .hero {
-        background: var(--bg-hero);
+        background: var(--bg);
+        border-bottom: 4px solid var(--accent);
         padding: 100px 0 84px 0;
     }
 
     .eyebrow {
         font-family: var(--mono);
         font-size: 0.78em;
-        color: #E0B672;
+        color: var(--accent);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 18px;
@@ -131,14 +132,14 @@
         font-size: 2.7em;
         letter-spacing: -0.02em;
         line-height: 1.15;
-        color: #E0B672;
+        color: var(--accent);
         max-width: 680px;
         margin-bottom: 20px;
     }
 
     .hero p {
         font-size: 1.1em;
-        color: #FFF8E7;
+        color: var(--body-text);
         max-width: 520px;
         margin-bottom: 32px;
     }
@@ -164,7 +165,7 @@
     }
 
     .btn-primary {
-        background: var(--heading);
+        background: var(--accent);
         color: var(--card);
     }
 
@@ -178,12 +179,12 @@
     }
 
     .hero .btn-outline {
-        border-color: rgba(255, 248, 231, 0.4);
-        color: #FFF8E7;
+        border-color: var(--accent);
+        color: var(--accent);
     }
 
     .hero .btn-outline:hover {
-        border-color: #FFF8E7;
+        border-color: #115E59;
     }
 
     .btn-outline:hover {
@@ -199,7 +200,7 @@
     .section-eyebrow {
         font-family: var(--mono);
         font-size: 0.78em;
-        color: #C69749;
+        color: var(--accent);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 10px;
@@ -227,7 +228,7 @@
         content: '';
         flex: 1;
         height: 2px;
-        background: #1D3A5F;
+        background: #0F766E;
     }
 
     .section-divider span {
@@ -247,7 +248,7 @@
 
     .project-card {
         background: var(--card);
-        border: 1px solid #1D3A5F;
+        border: 1px solid #0F766E;
         border-radius: 10px;
         overflow: hidden;
         display: flex;
@@ -295,7 +296,7 @@
         justify-content: space-between;
         align-items: flex-start;
         gap: 10px;
-        background: #DEDDD5;
+        background: #E6F6F4;
         padding: 18px 28px 14px 28px;
     }
 
@@ -351,7 +352,7 @@
         content: '→';
         position: absolute;
         left: 0;
-        color: #1D3A5F;
+        color: #0F766E;
     }
 
     .tag-list {
@@ -374,9 +375,9 @@
     .project-link {
         font-size: 0.86em;
         font-weight: 600;
-        color: var(--heading);
+        color: var(--accent);
         text-decoration: none;
-        border-bottom: 1px solid var(--heading);
+        border-bottom: 1px solid var(--accent);
         align-self: flex-start;
         padding-bottom: 1px;
     }
@@ -660,7 +661,7 @@
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        background: #1D3A5F;
+        background: #0F766E;
         border: none;
         color: white;
         font-size: 1.4em;
@@ -682,8 +683,8 @@
         max-width: calc(100vw - 48px);
         height: 440px;
         max-height: calc(100vh - 140px);
-        background: #FFFFF2;
-        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        border: 1px solid #D3E6E4;
         border-radius: 14px;
         box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
         display: none;
@@ -698,8 +699,8 @@
     }
 
     #chat-header {
-        background: #1D3A5F;
-        color: #FFFFF2;
+        background: #0F766E;
+        color: #FFFFFF;
         padding: 14px 18px;
         display: flex;
         justify-content: space-between;
@@ -725,7 +726,7 @@
     #chat-close {
         background: none;
         border: none;
-        color: #FFFFF2;
+        color: #FFFFFF;
         font-size: 1.1em;
         cursor: pointer;
         line-height: 1;
@@ -751,37 +752,37 @@
 
     .chat-msg.bot {
         background: white;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #D3E6E4;
         color: #334155;
         align-self: flex-start;
         white-space: pre-line;
     }
 
     .chat-msg.user {
-        background: #0F172A;
+        background: #0F766E;
         color: white;
         align-self: flex-end;
     }
 
     .chat-msg a {
-        color: #1D3A5F;
+        color: #0F766E;
         font-weight: 600;
     }
 
     .chat-msg.bot a {
-        color: #1D5FD1;
+        color: #0F766E;
     }
 
     #chat-input-row {
         display: flex;
-        border-top: 1px solid #E2E8F0;
+        border-top: 1px solid #D3E6E4;
         padding: 10px;
         gap: 8px;
     }
 
     #chat-input {
         flex: 1;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #D3E6E4;
         border-radius: 8px;
         padding: 8px 10px;
         font-size: 0.87em;
@@ -791,11 +792,11 @@
 
     #chat-input:focus {
         outline: none;
-        border-color: #1D3A5F;
+        border-color: #0F766E;
     }
 
     #chat-send {
-        background: #0F172A;
+        background: #0F766E;
         color: white;
         border: none;
         border-radius: 8px;
