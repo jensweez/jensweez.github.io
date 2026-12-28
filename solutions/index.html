@@ -211,6 +211,14 @@
     border-color:var(--brass);
   }
 
+  .switch-art{
+    display:block;
+    width:100%;
+    height:auto;
+    background:var(--paper);
+    border-radius:3px;
+  }
+
   .switch-top{
     display:flex;
     align-items:center;
@@ -465,6 +473,7 @@
 const pains = [
   {
     name: "Company Knowledge",
+    image: "images/company-knowledge.svg",
     status: "on",
     statusText: "Working demo",
     desc: "Staff ask a question and get an answer from your own documents, with the source file named.",
@@ -473,6 +482,7 @@ const pains = [
   },
   {
     name: "Document Automation",
+    image: "images/document-automation.svg",
     status: "on",
     statusText: "Live",
     desc: "Estimates, invoices, and paperwork generated automatically instead of retyped by hand.",
@@ -481,6 +491,7 @@ const pains = [
   },
   {
     name: "Scheduling & Communication",
+    image: "images/scheduling.svg",
     status: "dev",
     statusText: "In development",
     desc: "Fewer missed calls and no-shows, with reminders and booking handled automatically.",
@@ -489,6 +500,7 @@ const pains = [
   },
   {
     name: "Customer Support",
+    image: "images/customer-support.svg",
     status: "on",
     statusText: "Live",
     desc: "A trained chatbot that answers the repetitive questions so your team handles the rest.",
@@ -497,6 +509,7 @@ const pains = [
   },
   {
     name: "Bookkeeping & Financial Admin",
+    image: "images/bookkeeping.svg",
     status: "dev",
     statusText: "In development",
     desc: "Receipts and expenses sorted into a ledger without a Sunday-night spreadsheet session.",
@@ -505,6 +518,7 @@ const pains = [
   },
   {
     name: "Marketing Content",
+    image: "images/marketing.svg",
     status: "dev",
     statusText: "In development",
     desc: "Consistent social posts and newsletters drafted for you, reviewed instead of written.",
@@ -513,6 +527,7 @@ const pains = [
   },
   {
     name: "Hiring & Onboarding",
+    image: "images/hiring.svg",
     status: "dev",
     statusText: "In development",
     desc: "Job posts, resume screening, and onboarding checklists that don't eat your whole week.",
@@ -521,6 +536,7 @@ const pains = [
   },
   {
     name: "Reporting & Data Visibility",
+    image: "images/reporting.svg",
     status: "on",
     statusText: "Live",
     desc: "Ask a plain-English question and get an answer pulled straight from your own data.",
@@ -538,6 +554,7 @@ pains.forEach((p, i) => {
     ? `<a href="${p.href}">${p.linkText}</a>`
     : `<span class="link-pending mono">${p.linkText}</span>`;
   row.innerHTML = `
+    <img class="switch-art" src="${p.image}" alt="" width="480" height="160">
     <div class="switch-top">
       <div class="switch-name">${p.name}</div>
       <div class="led-group">
