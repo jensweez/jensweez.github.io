@@ -11,6 +11,9 @@
     :root {
         --bg: #FFFFFF;
         --accent: #0F766E;
+        --sand: #F8EACB;
+        --sand-deep: #8A6A35;
+        --sand-pale: #FBF5E8;
         --card: #FFFFFF;
         --border: #D3E6E4;
         --heading: #0F172A;
@@ -47,8 +50,11 @@
 
     /* Navbar */
     nav {
-        border-bottom: 1px solid var(--border);
-        background: var(--bg);
+        background: var(--accent);
+    }
+
+    nav :focus-visible {
+        outline-color: var(--sand);
     }
 
     nav .wrap {
@@ -75,20 +81,21 @@
     .nav-contact-links a {
         font-family: var(--mono);
         font-size: 0.76em;
-        color: var(--muted);
+        color: var(--sand);
         text-decoration: none;
         transition: color 0.15s;
     }
 
     .nav-contact-links a:hover {
-        color: var(--heading);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     .nav-logo {
         font-family: var(--display);
         font-weight: 700;
         font-size: 1.05em;
-        color: var(--heading);
+        color: var(--sand);
         text-decoration: none;
     }
 
@@ -101,13 +108,14 @@
     .nav-links a {
         font-size: 0.9em;
         font-weight: 500;
-        color: var(--muted);
+        color: var(--sand);
         text-decoration: none;
         transition: color 0.15s;
     }
 
     .nav-links a:hover {
-        color: var(--heading);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     /* Hero */
@@ -120,7 +128,7 @@
     .eyebrow {
         font-family: var(--mono);
         font-size: 0.78em;
-        color: var(--accent);
+        color: var(--sand-deep);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 18px;
@@ -166,7 +174,7 @@
 
     .btn-primary {
         background: var(--accent);
-        color: var(--card);
+        color: var(--sand);
     }
 
     .btn-primary:hover {
@@ -200,7 +208,7 @@
     .section-eyebrow {
         font-family: var(--mono);
         font-size: 0.78em;
-        color: var(--accent);
+        color: var(--sand-deep);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 10px;
@@ -287,7 +295,7 @@
         display: block;
         width: 100%;
         height: auto;
-        background: var(--bg);
+        background: var(--sand-pale);
         border-bottom: 1px solid var(--border);
     }
 
@@ -700,7 +708,7 @@
 
     #chat-header {
         background: #0F766E;
-        color: #FFFFFF;
+        color: var(--sand);
         padding: 14px 18px;
         display: flex;
         justify-content: space-between;
@@ -726,7 +734,7 @@
     #chat-close {
         background: none;
         border: none;
-        color: #FFFFFF;
+        color: var(--sand);
         font-size: 1.1em;
         cursor: pointer;
         line-height: 1;
@@ -760,7 +768,7 @@
 
     .chat-msg.user {
         background: #0F766E;
-        color: white;
+        color: var(--sand);
         align-self: flex-end;
     }
 
@@ -797,7 +805,7 @@
 
     #chat-send {
         background: #0F766E;
-        color: white;
+        color: var(--sand);
         border: none;
         border-radius: 8px;
         padding: 0 14px;

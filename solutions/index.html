@@ -15,6 +15,10 @@
     --paper-line:#D3E6E4;
     --teal:#0F766E;
     --teal-dark:#115E59;
+    --sand:#F8EACB;
+    --sand-deep:#8A6A35;
+    --sand-display:#A67C3D; /* large headings only */
+    --sand-pale:#FBF5E8;
     --green:#15803D;
     --amber:#D68A3C;
     --text-strong:#0F172A;
@@ -51,8 +55,7 @@
 
   /* ---------- NAV ---------- */
   nav{
-    border-bottom:1px solid var(--paper-line);
-    background:var(--paper);
+    background:var(--teal);
   }
   nav .wrap{
     max-width:1040px;
@@ -66,17 +69,17 @@
     font-family:var(--display);
     font-weight:700;
     font-size:1.05em;
-    color:var(--text-dark);
+    color:var(--sand);
     text-decoration:none;
   }
   .nav-back{
     font-family:var(--mono-font);
     font-size:0.85em;
-    color:var(--text-dark-dim);
+    color:var(--sand);
     text-decoration:none;
     transition:color .15s;
   }
-  .nav-back:hover{color:var(--text-dark);}
+  .nav-back:hover{text-decoration:underline;text-underline-offset:4px;}
 
   /* ---------- CONSOLE HERO ---------- */
   .console{
@@ -91,7 +94,7 @@
     margin:0 auto;
   }
   .console-label{
-    color:var(--teal-dark);
+    color:var(--sand-deep);
     font-size:12px;
     text-transform:uppercase;
     display:flex;
@@ -112,7 +115,7 @@
   }
   .console h1 em{
     font-style:normal;
-    color:var(--teal);
+    color:var(--sand-display);
   }
   .console p.sub{
     color:var(--text-dim);
@@ -141,7 +144,7 @@
     padding:20px;
   }
   .quiz-cta-eyebrow{
-    color:var(--teal-dark);
+    color:var(--sand-deep);
     font-size:11px;
     text-transform:uppercase;
     margin-bottom:10px;
@@ -162,7 +165,7 @@
   .quiz-cta-btn{
     display:inline-block;
     background:var(--teal);
-    color:var(--surface);
+    color:var(--sand);
     font-family:var(--mono-font);
     font-size:12.5px;
     text-transform:uppercase;
@@ -216,7 +219,7 @@
     display:block;
     width:100%;
     height:auto;
-    background:var(--paper);
+    background:var(--sand-pale);
     border-radius:3px;
   }
 
@@ -305,7 +308,7 @@
     .intro{grid-template-columns:1fr;gap:28px;padding:56px 24px;}
   }
   .intro-label{
-    color:var(--text-dark-dim);
+    color:var(--sand-deep);
     font-size:12px;
     text-transform:uppercase;
   }
@@ -382,7 +385,7 @@
   .cta-btn{
     display:inline-block;
     background:var(--teal);
-    color:var(--surface);
+    color:var(--sand);
     font-family:'IBM Plex Mono',monospace;
     font-size:13px;
     text-transform:uppercase;
